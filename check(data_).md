@@ -7,8 +7,8 @@ public func check(data: String) -> Bool
 ```
 
 ``` 
-let name = "[a-z][a-z\\-0-9]+"
-let data = "(?:["-9]|[<-}]|![!~:;])*"
+let name = #"[a-z][a-z\-0-9]+"#
+let data = #"(?:["-9]|[<-}]|![!~:;])*"#
 let prototype = "\(name)(?::\(data))*"
 let address = "\(prototype)(?:~\(prototype))*"
 let multi = "\(address)(?:;\(address))*"
