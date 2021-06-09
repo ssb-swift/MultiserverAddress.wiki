@@ -6,15 +6,13 @@ Check for valid multiserver addresses using the following regular expresion:​
 public func check(data: String) -> Bool 
 ```
 
-  - **name:** `"[a-z][a-z\\-0-9]+"`
-
-  - **data:** `"(?:["-9]|[<-}]|![!~:;])*"`
-
-  - **prototype:** `"\(name)(?::\(data))*"` <br> `"[a-z][a-z\\-0-9]+(?::(?:["-9]|[<-}]|![!~:;])*)*"`
-
-  - **address:** `"\(prototype)(?:~\(prototype))*"` <br> `"[a-z][a-z\\-0-9]+(?::(?:["-9]|[<-}]|![!~:;])*)*(?:~[a-z][a-z\\-0-9]+(?::(?:["-9]|[<-}]|![!~:;])*)*)*"`
-
-  - **multi:** `"\(address)(?:;\(address))*"` <br> `"[a-z][a-z\\-0-9]+(?::(?:["-9]|[<-}]|![!~:;])*)*(?:~[a-z][a-z\\-0-9]+(?::(?:["-9]|[<-}]|![!~:;])*)*)*(?:;[a-z][a-z\\-0-9]+(?::(?:["-9]|[<-}]|![!~:;])*)*(?:~[a-z][a-z\\-0-9]+(?::(?:["-9]|[<-}]|![!~:;])*)*)*)*"`
+``` 
+let name = "[a-z][a-z\\-0-9]+"
+let data = "(?:["-9]|[<-}]|![!~:;])*"
+let prototype = "\(name)(?::\(data))*"
+let address = "\(prototype)(?:~\(prototype))*"
+let multi = "\(address)(?:;\(address))*"
+```
 
 ## Parameters
 
